@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <!-- WEDDING_CONFIG_SYNC -->
-<meta name="wedding-config-updated" content="1797691638498">
+<meta name="wedding-config-updated" content="1797603268627">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://hp-wedding.github.io/thiep-cuoi/">
 <meta property="og:title" content="Thiệp Mời Cưới – Dưỡng & Thủy">
@@ -11,6 +11,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="audio" href="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3" type="audio/mpeg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Save The Date - Văn Dưỡng & Thu Thuỷ</title>
@@ -1348,7 +1349,9 @@
 
 <div class="music-toast" id="musicToast" role="status" aria-live="polite"></div>
 
-<audio id="bgMusic" loop preload="auto"></audio>
+<audio id="bgMusic" loop preload="auto" src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3">
+  <source src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3" type="audio/mpeg">
+</audio>
 <div class="floating-btns">
   <button type="button" class="float-btn" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt hoa rơi">🌸</button>
   <button type="button" class="float-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
@@ -2499,9 +2502,27 @@ const albumImages = Array.from(
   revealVisibleElements();
   syncSavedControls();
 
+  // Tải sẵn nhạc trực tiếp để không bị trễ khi người nhận bấm Mở Thiệp
+  if (hasAudioSource()) {
+    try { music.load(); } catch (_) {}
+  }
+
   // Đồng bộ ảnh và cấu hình mới nhất từ máy chủ
   syncWishesFromServer(false);
 });
+
+(function bindEarlyAudioUnlock() {
+  let unlocked = false;
+  const unlock = () => {
+    if (unlocked || !hasAudioSource()) return;
+    unlocked = true;
+    music.play().then(updateMusicToggleUI).catch(() => {
+      unlocked = false;
+    });
+  };
+  document.addEventListener('pointerdown', unlock, { passive: true, once: false });
+  document.addEventListener('keydown', unlock, { passive: true, once: false });
+})();
 
   if (isGuestLink) {
     const cleanName = guestParam.trim();
