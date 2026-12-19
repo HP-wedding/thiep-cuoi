@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <!-- WEDDING_CONFIG_SYNC -->
-<meta name="wedding-config-updated" content="1797698278823">
+<meta name="wedding-config-updated" content="1797603268627">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://hp-wedding.github.io/thiep-cuoi/">
 <meta property="og:title" content="Thiệp Mời Cưới – Dưỡng & Thủy">
@@ -12,6 +12,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
   <meta charset="UTF-8">
+  <link rel="preload" as="audio" href="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3" crossorigin="anonymous">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Save The Date - Văn Dưỡng & Thu Thuỷ</title>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -1331,6 +1332,7 @@
 
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
       <button type="button" class="btn" style="margin-top: 0; background: #0369a1;" onclick="previewAudio()">▶ Nghe Thử</button>
+      <button type="button" class="btn" style="margin-top: 0; background: #b91c1c;" onclick="clearCurrentMusicData()">🗑️ Xoá Nhạc Đang Phát</button>
       <button type="button" class="btn" style="margin-top: 0; background: #6b5a5f;" onclick="closeMusicModal()">Đóng</button>
     </div>
   </div>
@@ -1372,7 +1374,7 @@
 
 <div class="music-toast" id="musicToast" role="status" aria-live="polite"></div>
 
-<audio id="bgMusic" loop preload="auto"></audio>
+<audio id="bgMusic" src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3" loop preload="auto" playsinline crossorigin="anonymous"></audio>
 <div class="floating-btns">
   <button type="button" class="float-btn" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt hoa rơi">🌸</button>
   <button type="button" class="float-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
@@ -1550,7 +1552,7 @@ const albumImages = Array.from(
       petals: petalsEnabled ? 'on' : 'off'
     };
 
-    const audioSrc = (music.getAttribute('src') || music.src || '').trim();
+    const audioSrc = musicCleared ? '' : (music.getAttribute('src') || music.src || '').trim();
 
     return {
       updatedAt: Date.now(),
@@ -1561,7 +1563,7 @@ const albumImages = Array.from(
       maps,
       calendar,
       motion,
-      audioSrc: audioSrc && audioSrc !== window.location.href ? audioSrc : ''
+      audioSrc: musicCleared ? '' : (audioSrc && audioSrc !== window.location.href ? audioSrc : 'https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3')
     };
   }
 
@@ -1652,7 +1654,7 @@ const albumImages = Array.from(
       rebuildCalendarGrid();
     }
 
-    if (typeof cfg.audioSrc === 'string') {
+    if (typeof cfg.audioSrc === 'string' && !musicCleared) {
       const currentAttr = (music.getAttribute('src') || '').trim();
       if (cfg.audioSrc && currentAttr !== cfg.audioSrc) {
         music.src = cfg.audioSrc;
@@ -2095,6 +2097,104 @@ const albumImages = Array.from(
     musicToggleBtn.title = isActuallyPlaying ? 'Nhấn để tắt nhạc' : 'Nhấn để bật nhạc';
   }
 
+
+  const LOCKED_AUDIO_URL = 'https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3';
+  let musicUnlocked = false;
+  let musicRetryTimer = null;
+
+  let musicCleared = false;
+
+  function ensureMusicSource() {
+    if (musicCleared) return;
+    const cur = (music.getAttribute('src') || '').trim();
+    if (!cur) {
+      music.src = LOCKED_AUDIO_URL;
+      music.load();
+    }
+  }
+
+  function clearCurrentMusicData() {
+    if (isGuestLink) return;
+    musicCleared = true;
+    musicUnlocked = false;
+    if (musicRetryTimer) {
+      clearInterval(musicRetryTimer);
+      musicRetryTimer = null;
+    }
+    try { music.pause(); } catch (_) {}
+    music.removeAttribute('src');
+    music.src = '';
+    try { music.load(); } catch (_) {}
+
+    const picker = document.getElementById('audioFilePicker');
+    if (picker) picker.value = '';
+
+    try {
+      const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
+      if (raw) {
+        const cfg = JSON.parse(raw);
+        if (cfg && typeof cfg === 'object') {
+          cfg.audioSrc = '';
+          localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+        }
+      }
+    } catch (_) {}
+
+    const statusEl = document.getElementById('musicStatusText');
+    if (statusEl) {
+      statusEl.style.color = '#b91c1c';
+      statusEl.innerText = '🗑️ Đã xoá dữ liệu nhạc đang phát.';
+    }
+    updateMusicToggleUI();
+    showMusicToast('Đã xoá nhạc đang phát');
+  }
+
+  async function tryStartBgMusic(fromGesture = false) {
+    ensureMusicSource();
+    try {
+      if (music.readyState === 0) music.load();
+      const p = music.play();
+      if (p && typeof p.then === 'function') {
+        await p;
+      }
+      musicUnlocked = true;
+      updateMusicToggleUI();
+      if (musicRetryTimer) {
+        clearInterval(musicRetryTimer);
+        musicRetryTimer = null;
+      }
+      return true;
+    } catch (_) {
+      updateMusicToggleUI();
+      if (fromGesture) {
+        showMusicToast('Chạm nhẹ để bật nhạc nền');
+      }
+      return false;
+    }
+  }
+
+  function bindAutoUnlockMusic() {
+    const events = ['pointerdown', 'touchstart', 'click', 'keydown'];
+    const handler = () => {
+      tryStartBgMusic(true).then((ok) => {
+        if (ok) {
+          events.forEach(ev => document.removeEventListener(ev, handler, true));
+        }
+      });
+    };
+    events.forEach(ev => document.addEventListener(ev, handler, { capture: true, passive: true }));
+  }
+
+  // Thử phát sớm ngay khi tải trang + lặp nhẹ vài giây đầu nếu trình duyệt cho phép
+  ensureMusicSource();
+  tryStartBgMusic(false);
+  bindAutoUnlockMusic();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && hasAudioSource() && music.paused && !musicUnlocked) {
+      tryStartBgMusic(false);
+    }
+  });
+
   music.addEventListener('play', updateMusicToggleUI);
   music.addEventListener('pause', updateMusicToggleUI);
   music.addEventListener('ended', updateMusicToggleUI);
@@ -2468,9 +2568,7 @@ const albumImages = Array.from(
   function openCurtain() {
     document.getElementById('introCurtain').classList.add('open-curtain');
     setTimeout(revealVisibleElements, 180);
-    if (hasAudioSource() && music.paused) {
-      music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
-    }
+    tryStartBgMusic(true);
     syncWishesFromServer(false);
   }
   function toggleIntroCurtain() {
@@ -2559,6 +2657,9 @@ const albumImages = Array.from(
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
+      musicCleared = false;
+      const statusEl = document.getElementById('musicStatusText');
+      if (statusEl) statusEl.style.color = '#15803d';
       music.src = ev.target.result;
       music.load();
       music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
