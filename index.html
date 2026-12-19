@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <!-- Thẻ hiển thị ảnh & tiêu đề khi gửi link qua Zalo, Messenger, Facebook -->
+<!-- WEDDING_CONFIG_SYNC -->
+<meta name="wedding-config-updated" content="1797652875684">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hp-wedding.github.io/thiep-cuoi/">
-  <meta property="og:title" content="Save The Date - Văn Dưỡng & Thu Thuỷ">
-  <meta property="og:description" content="Trân trọng kính mời bạn tới chung vui cùng gia đình chúng mình.">
-  <meta property="og:image" content="https://hp-wedding.github.io/thiep-cuoi/preview.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://hp-wedding.github.io/thiep-cuoi/preview.jpg">
+<meta property="og:url" content="https://hp-wedding.github.io/thiep-cuoi-duong-thuy/">
+<meta property="og:title" content="Thiệp Mời Cưới – Dương & Thủy">
+<meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình!">
+<meta property="og:image" content="https://hp-wedding.github.io/thiep-cuoi-duong-thuy/anh-bia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Save The Date - Văn Dưỡng & Thu Thuỷ</title>
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -943,7 +943,7 @@
     }
     .float-btn.is-muted { opacity: 0.55; background: var(--pink-soft); }
 
-    .editor-bar { position: fixed; bottom: 112px; left: 18px; display: flex; flex-direction: column; gap: 7px; z-index: 100; }
+    .editor-bar { position: fixed; bottom: 112px; left: 18px; display: flex; flex-direction: column; gap: 7px; z-index: 10000; }
     body.guest-view .editor-bar,
     body.guest-view #linkModal,
     body.guest-view #musicModal,
@@ -970,9 +970,10 @@
     .ed-download { background: #334155; }
     body:not(.guest-view).editing-mode [data-edit] { outline: 1.5px dashed #d97706; background: rgba(255, 248, 220, 0.65); cursor: text; }
     body:not(.guest-view).editing-mode img { outline: 2.5px dashed #2563eb; cursor: pointer; }
+    /* Hien thi ngay cac anh da co URL trong HTML; khong an anh trong luc cho may chu phan hoi. */
   </style>
 </head>
-<body data-motion="smooth" data-petals="on">
+<body data-html-images-fixed="true" data-motion="smooth" data-petals="on">
 
 <canvas id="petalCanvas"></canvas>
 <div id="tiktokCommentLayer" aria-hidden="true"></div>
@@ -986,13 +987,13 @@
     <div class="intro-kicker" data-edit data-cfg-id="intro_kicker">Trân Trọng Kính Mời</div>
     <div class="intro-heading" data-edit data-cfg-id="intro_heading">We got married</div>
 
-    <div class="intro-gallery-box">
+        <div class="intro-gallery-box">
       <div class="intro-photo-pair">
         <div class="intro-photo-item">
-          <img class="editable-img" data-cfg-img="intro_img_1" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Ảnh cưới mở đầu 1">
+          <img src="https://cdn.phototourl.com/anon/2026-12-18-b34e8c6c-e5c2-4fb2-a8b8-971a3ca18c0f.jpg" alt="Ảnh cưới mở đầu 1" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <div class="intro-photo-item">
-          <img class="editable-img" data-cfg-img="intro_img_2" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600" alt="Ảnh cưới mở đầu 2">
+          <img src="https://cdn.phototourl.com/anon/2026-12-18-a6ebb226-5e18-4e2b-9abe-a951de9cef28.jpg" alt="Ảnh cưới mở đầu 2" loading="eager" fetchpriority="high" decoding="async">
         </div>
       </div>
 
@@ -1014,7 +1015,8 @@
     <div class="couple-script-title motion-text" style="--delay: 140ms;" data-edit data-cfg-id="hero_couple">Văn Dưỡng &amp; Thu Thuỷ</div>
 
     <div class="main-photo-wrap motion-photo" style="--delay: 220ms;">
-      <img class="editable-img" data-cfg-img="hero_main_img" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" alt="Ảnh cô dâu chú rể">
+      <!-- DÁN LINK ẢNH CHÍNH VÀO src BÊN DƯỚI: hero_main_img -->
+      <img data-cfg-img="hero_main_img" src="https://cdn.phototourl.com/anon/2026-12-19-4c805003-2983-4518-9d0b-84467e0d57dd.jpg" loading="eager" fetchpriority="high" decoding="async" alt="Ảnh cô dâu chú rể">
       <span class="corner-heart">♥</span>
     </div>
   </div>
@@ -1042,7 +1044,8 @@
 
     <div class="family-row">
       <div class="portrait-frame motion-photo" style="--delay: 140ms;">
-        <img class="editable-img" data-cfg-img="groom_portrait" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500" alt="Ảnh chú rể">
+        <!-- DÁN LINK ẢNH CHÚ RỂ VÀO src -->
+        <img data-cfg-img="groom_portrait" src="" loading="eager" decoding="async" alt="Ảnh chú rể">
       </div>
       <div class="fam-info-col motion-text" style="--delay: 220ms;">
         <div>
@@ -1070,7 +1073,8 @@
         </div>
       </div>
       <div class="portrait-frame motion-photo" style="--delay: 140ms;">
-        <img class="editable-img" data-cfg-img="bride_portrait" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500" alt="Ảnh cô dâu">
+        <!-- DÁN LINK ẢNH CÔ DÂU VÀO src -->
+        <img data-cfg-img="bride_portrait" src="" loading="eager" decoding="async" alt="Ảnh cô dâu">
       </div>
     </div>
   </div>
@@ -1083,14 +1087,17 @@
 
     <div class="trio-photos">
       <div class="trio-item motion-photo" style="--delay: 100ms;">
-        <img class="editable-img" data-cfg-img="trio_img_1" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500" alt="Ảnh đôi 1">
+        <!-- DÁN LINK ẢNH ĐÔI 1 VÀO src -->
+        <img data-cfg-img="trio_img_1" src="" loading="eager" decoding="async" alt="Ảnh đôi 1">
       </div>
       <div class="trio-item motion-photo" style="--delay: 180ms;">
-        <img class="editable-img" data-cfg-img="trio_img_2" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=500" alt="Ảnh đôi 2">
+        <!-- DÁN LINK ẢNH ĐÔI 2 VÀO src -->
+        <img data-cfg-img="trio_img_2" src="" loading="eager" decoding="async" alt="Ảnh đôi 2">
         <span class="mini-heart">♥</span>
       </div>
       <div class="trio-item motion-photo" style="--delay: 260ms;">
-        <img class="editable-img" data-cfg-img="trio_img_3" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500" alt="Ảnh đôi 3">
+        <!-- DÁN LINK ẢNH ĐÔI 3 VÀO src -->
+        <img data-cfg-img="trio_img_3" src="" loading="eager" decoding="async" alt="Ảnh đôi 3">
       </div>
     </div>
 
@@ -1102,7 +1109,7 @@
         <div class="event-lunar" data-edit data-cfg-id="ev1_lunar">(Tức ngày 08 tháng 12 năm Bính Ngọ)</div>
         <div class="event-place-title" data-edit data-cfg-id="ev1_place">TƯ GIA NHÀ TRAI</div>
         <div class="event-address" data-edit data-cfg-id="ev1_addr">Thôn Trực Thuận, xã Quang Hưng, tỉnh Ninh Bình</div>
-        <a href="https://maps.google.com" target="_blank" class="btn map-edit-link" data-cfg-map="ev1_map">📍 Xem Bản Đồ</a>
+        <a href="https://maps.google.com" target="_blank" class="btn map-edit-link" data-cfg-map="ev1_map" onclick="return handleMapButtonClick(event, this)">📍 Xem Bản Đồ</a>
       </div>
 
       <div class="event-arch-card motion-photo" style="--delay: 180ms;">
@@ -1112,7 +1119,7 @@
         <div class="event-lunar" data-edit data-cfg-id="ev2_lunar">(Tức ngày 08 tháng 12 năm Bính Ngọ)</div>
         <div class="event-place-title" data-edit data-cfg-id="ev2_place">TƯ GIA NHÀ TRAI</div>
         <div class="event-address" data-edit data-cfg-id="ev2_addr">Thôn Trực Thuận, xã Quang Hưng, tỉnh Ninh Bình</div>
-        <a href="https://maps.google.com" target="_blank" class="btn map-edit-link" data-cfg-map="ev2_map">📍 Xem Bản Đồ</a>
+        <a href="https://maps.google.com" target="_blank" class="btn map-edit-link" data-cfg-map="ev2_map" onclick="return handleMapButtonClick(event, this)">📍 Xem Bản Đồ</a>
       </div>
 
       <div class="event-arch-card motion-photo" style="--delay: 240ms;">
@@ -1122,7 +1129,7 @@
         <div class="event-lunar" id="mainEventLunar" data-edit data-cfg-id="ev3_lunar">(Tức ngày 09 tháng 12 năm Bính Ngọ)</div>
         <div class="event-place-title" data-edit data-cfg-id="ev3_place">TƯ GIA NHÀ TRAI</div>
         <div class="event-address" data-edit data-cfg-id="ev3_addr">Thôn Trực Thuận, xã Quang Hưng, tỉnh Ninh Bình</div>
-        <a href="https://maps.google.com" target="_blank" class="btn map-edit-link" data-cfg-map="ev3_map">📍 Xem Bản Đồ</a>
+        <a href="https://maps.google.com" target="_blank" class="btn map-edit-link" data-cfg-map="ev3_map" onclick="return handleMapButtonClick(event, this)">📍 Xem Bản Đồ</a>
       </div>
     </div>
 
@@ -1141,24 +1148,32 @@
 
     <div class="perspective-album-track motion-photo" style="--delay: 200ms;" id="perspectiveAlbumTrack">
       <div class="square-slide-item is-focus">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600" alt="Ảnh vuông 1">
+        <img  src="https://cdn.phototourl.com/anon/2026-12-19-4c805003-2983-4518-9d0b-84467e0d57dd.jpg" alt="Ảnh vuông 1">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600" alt="Ảnh vuông 2">
+        <img  src="https://cdn.phototourl.com/anon/2026-12-19-4c805003-2983-4518-9d0b-84467e0d57dd.jpg" alt="Ảnh vuông 2">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Ảnh vuông 3">
+        <img  src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Ảnh vuông 3">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Ảnh vuông 4">
+        <img  src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Ảnh vuông 4">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600" alt="Ảnh vuông 5">
+        <img  src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600" alt="Ảnh vuông 5">
+      </div>
+      <div class="square-slide-item">
+        <img  src="https://cdn.phototourl.com/anon/2026-12-19-4c805003-2983-4518-9d0b-84467e0d57dd.jpg" alt="Ảnh vuông 6">
+      </div>
+      <div class="square-slide-item">
+        <img  src="https://cdn.phototourl.com/anon/2026-12-19-4c805003-2983-4518-9d0b-84467e0d57dd.jpg" alt="Ảnh vuông 7">
+      </div>
+      <div class="square-slide-item">
+        <img  src="https://cdn.phototourl.com/anon/2026-12-19-4c805003-2983-4518-9d0b-84467e0d57dd.jpg" alt="Ảnh vuông 8">
       </div>
     </div>
 
-    <button type="button" class="add-album-btn" onclick="triggerAddAlbumPhotos()">➕ Thêm Ảnh Vào Album</button>
-    <input type="file" id="multiAlbumPicker" accept="image/*" multiple style="display:none">
+
   </div>
 
   <!-- 5. HỘP QUÀ MỪNG CƯỚI -->
@@ -1175,7 +1190,7 @@
       <div class="bank-panel" id="bankPanel">
         <div class="qr-row-horizontal">
           <div class="qr-col-card">
-            <img class="editable-img" data-cfg-img="qr_groom" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiChuReVanDuong" alt="QR Chú Rể">
+            <img  data-cfg-img="qr_groom" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiChuReVanDuong" alt="QR Chú Rể">
             <div class="bank-tag" data-edit data-cfg-id="bank1_tag">Chú Rể</div>
             <div class="bank-owner" data-edit data-cfg-id="bank1_owner">VAN DUONG</div>
             <div class="bank-sub-info" data-edit data-cfg-id="bank1_name">Vietcombank</div>
@@ -1185,7 +1200,7 @@
           </div>
 
           <div class="qr-col-card">
-            <img class="editable-img" data-cfg-img="qr_bride" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiCoDauThuThuy" alt="QR Cô Dâu">
+            <img  data-cfg-img="qr_bride" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiCoDauThuThuy" alt="QR Cô Dâu">
             <div class="bank-tag" data-edit data-cfg-id="bank2_tag">Cô Dâu</div>
             <div class="bank-owner" data-edit data-cfg-id="bank2_owner">THU THUY</div>
             <div class="bank-sub-info" data-edit data-cfg-id="bank2_name">Techcombank</div>
@@ -1200,7 +1215,8 @@
 
   <!-- 6. TRANG CUỐI CẢM ƠN -->
   <div class="thankyou-section reveal-on-scroll">
-    <img class="editable-img thankyou-bg-img" data-cfg-img="thankyou_bg" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900" alt="Ảnh nền trang cảm ơn">
+    <!-- DÁN LINK ẢNH NỀN TRANG CẢM ƠN VÀO src -->
+    <img class="thankyou-bg-img" data-cfg-img="thankyou_bg" src="" loading="eager" decoding="async" alt="Ảnh nền trang cảm ơn">
     <div class="thankyou-scrim"></div>
     <div class="thankyou-content">
       <div class="thankyou-script motion-text" style="--delay: 80ms;" data-edit data-cfg-id="ty_script">Thank You!</div>
@@ -1244,6 +1260,8 @@
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
       <button type="button" class="btn" style="margin-top: 0; background: #0369a1;" onclick="syncWishesFromServer(true)">🔄 Làm Mới</button>
       <button type="button" class="btn" style="margin-top: 0; background: #991b1b;" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
+      <button type="button" class="btn" style="margin-top: 0; background: #991b1b;" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
+<button type="button" class="btn" style="margin-top: 0; background: #b91c1c;" onclick="clearAllWishesPermanently()">🗑️ XÓA HẲN DỮ LIỆU</button>
       <button type="button" class="btn" style="margin-top: 0; background: #6b5a5f;" onclick="closeRsvpListModal()">Đóng</button>
     </div>
   </div>
@@ -1353,12 +1371,18 @@
 
 <div class="editor-bar" id="editorBar">
   <div class="edit-only-tools" id="editOnlyTools">
-    <button type="button" class="ed-btn ed-date" onclick="openDatePickerModal()">📅 Chọn Ngày / Tháng / Năm</button>
-    <button type="button" class="ed-btn ed-music" onclick="openMusicModal()">🎵 Đổi Nhạc Nền</button>
-    <button type="button" class="ed-btn ed-sub" onclick="openMotionModal()">✨ Hiệu Ứng Chuyển Động</button>
-    <button type="button" class="ed-btn ed-clear" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
-    <button type="button" class="ed-btn ed-download" onclick="downloadCleanHTML()">📥 Tải File Dự Phòng</button>
+  <button type="button" class="ed-btn" style="background: #9f1239; border: 1px solid rgba(255,255,255,0.4);" onclick="toggleIntroCurtain()">🚪 Hiện Lại Bìa Thiệp</button>
+  <div class="font-size-tools" id="fontSizeTools" style="display:flex;align-items:center;gap:6px;padding:7px 9px;background:#fff9fb;border:1px solid #e8cbd3;border-radius:12px;color:#8b151b;font-size:11px;">
+    <label for="fontSizeRange" style="white-space:nowrap;font-weight:700;">Cỡ chữ</label>
+    <input id="fontSizeRange" type="range" min="8" max="72" step="1" value="16" style="width:105px;cursor:pointer;">
+    <span id="fontSizeValue" style="min-width:34px;text-align:right;font-weight:700;">16px</span>
   </div>
+  <button type="button" class="ed-btn ed-date" onclick="openDatePickerModal()">📅 Chọn Ngày / Tháng / Năm</button>
+  <button type="button" class="ed-btn ed-music" onclick="openMusicModal()">🎵 Đổi Nhạc Nền</button>
+  <button type="button" class="ed-btn ed-sub" onclick="openMotionModal()">✨ Hiệu Ứng Chuyển Động</button>
+  <button type="button" class="ed-btn ed-clear" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
+  <button type="button" class="ed-btn ed-download" onclick="downloadCleanHTML()">📥 Tải File Dự Phòng</button>
+</div>
   <button type="button" class="ed-btn ed-rsvp" onclick="openRsvpListModal()">📊 Biểu Đồ Tham Dự</button>
   <button type="button" class="ed-btn ed-links" onclick="openLinkModal()">🔗 Tạo Link Hàng Loạt</button>
   <button type="button" class="ed-btn ed-toggle" id="toggleEditBtn" onclick="toggleEditMode()">✏️ Bật Sửa Trực Tiếp</button>
@@ -1371,12 +1395,13 @@
   const guestParam = params.get('name');
   const isGuestLink = Boolean(guestParam && guestParam.trim() !== '');
   let editing = false;
+  let selectedTextElement = null;
 
   if (isGuestLink) {
     document.body.classList.add('guest-view');
   }
 
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbywKI7Pc-IikqD0EtkLxDug93gAlPpBw69q-WrhsDh13b6jxIO-xRSVQUfKWufTrJh9/exec';
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbwqirYQ8NnySFK8FIKSFhMc7Ohq2sUaUAgLBqZYPAjQloGdXXkWJEBlloB1uMKp7WdW/exec';
   const CONFIG_STORAGE_KEY = 'wedding_duong_thuy_2027_config_v1';
   const tiktokLayer = document.getElementById('tiktokCommentLayer');
 
@@ -1421,6 +1446,50 @@
     renderRsvpChartAndList([]);
     showMusicToast('Đã làm sạch danh sách hiển thị');
   }
+  
+async function clearAllWishesPermanently() {
+  if (isGuestLink) return;
+
+  const confirmDelete = window.confirm(
+    'CẢNH BÁO: Bạn có chắc chắn muốn xóa toàn bộ lời chúc và xác nhận tham dự trong Google Sheets không? Dữ liệu đã xóa không thể khôi phục.'
+  );
+
+  if (!confirmDelete) return;
+
+  const pin = window.prompt('Nhập mã PIN quản trị để xác nhận xóa:');
+
+  if (pin === null || !pin.trim()) return;
+
+  try {
+    await fetch(scriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify({
+        type: 'clearWishes',
+        pin: pin.trim()
+      })
+    });
+
+    sheetWishes = [];
+    lastSeenSignature = '';
+    wishQueueIndex = 0;
+
+    if (tiktokLayer) tiktokLayer.innerHTML = '';
+
+    renderRsvpChartAndList([]);
+
+    showMusicToast('Đã gửi yêu cầu xóa. Hãy kiểm tra Google Sheets để xác nhận.');
+
+    setTimeout(() => syncWishesFromServer(false), 2000);
+
+  } catch (error) {
+    showMusicToast('Lỗi kết nối, chưa gửi được yêu cầu xóa.');
+  }
+}
+
 
   function collectLiveConfigPayload() {
     const texts = {};
@@ -1431,15 +1500,26 @@
       texts[key] = el.innerHTML;
     });
 
-    const images = {};
-    document.querySelectorAll('[data-cfg-img]').forEach(img => {
-      const key = img.getAttribute('data-cfg-img');
-      if (key && img.src) images[key] = img.src;
+    const fontSizes = {};
+    document.querySelectorAll('[data-cfg-id]').forEach(el => {
+      const key = el.getAttribute('data-cfg-id');
+      const size = el.style.fontSize;
+      if (key && size) fontSizes[key] = size;
     });
 
-    const albumImages = Array.from(document.querySelectorAll('#perspectiveAlbumTrack .square-slide-item img'))
-      .map(img => img.src)
-      .filter(Boolean);
+    const images = {};
+document.querySelectorAll('[data-cfg-img]').forEach(img => {
+  const key = img.getAttribute('data-cfg-img');
+  if (key) {
+    images[key] = img.getAttribute('src') || '';
+  }
+});
+
+const albumImages = Array.from(
+  document.querySelectorAll('#perspectiveAlbumTrack .square-slide-item img')
+)
+.map(img => img.getAttribute('src') || '')
+.filter(Boolean);
 
     const maps = {};
     document.querySelectorAll('[data-cfg-map]').forEach(link => {
@@ -1466,6 +1546,7 @@
     return {
       updatedAt: Date.now(),
       texts,
+      fontSizes,
       images,
       albumImages,
       maps,
@@ -1475,10 +1556,11 @@
     };
   }
 
-  function applyLiveConfigPayload(cfg) {
+  function applyLiveConfigPayload(cfg, options = {}) {
     if (!cfg || typeof cfg !== 'object') return;
     const sig = JSON.stringify(cfg);
-    if (sig === lastConfigSignature) return;
+    const applyImages = options.applyImages === true;
+    if (sig === lastConfigSignature && !applyImages) return;
     lastConfigSignature = sig;
 
     try {
@@ -1495,16 +1577,29 @@
       });
     }
 
-    if (cfg.images && typeof cfg.images === 'object') {
-      Object.entries(cfg.images).forEach(([key, srcVal]) => {
-        const img = document.querySelector(`[data-cfg-img="${key}"]`);
-        if (img && srcVal && img.src !== srcVal) {
-          img.src = srcVal;
+    if (cfg.fontSizes && typeof cfg.fontSizes === 'object') {
+      Object.entries(cfg.fontSizes).forEach(([key, size]) => {
+        const el = document.querySelector(`[data-cfg-id="${key}"]`);
+        if (el && typeof size === 'string' && /^\d+(\.\d+)?(px|rem|em|%)$/.test(size)) {
+          el.style.fontSize = size;
         }
       });
     }
 
-    if (Array.isArray(cfg.albumImages) && cfg.albumImages.length > 0) {
+    // URL trong HTML da duoc dong goi la nguon chinh. Neu chua dong goi,
+    // chi cau hinh moi nhat tu may chu moi duoc phep cap nhat anh (khong dung cache cu).
+    const htmlImagesFixed = document.body.getAttribute('data-html-images-fixed') === 'true';
+    if (applyImages && !htmlImagesFixed && cfg.images && typeof cfg.images === 'object') {
+      Object.entries(cfg.images).forEach(([key, srcVal]) => {
+        const img = document.querySelector(`[data-cfg-img="${key}"]`);
+        if (img && typeof srcVal === 'string' && srcVal.trim()) {
+          img.setAttribute('src', srcVal.trim());
+          img.removeAttribute('srcset');
+        }
+      });
+    }
+
+    if (applyImages && !htmlImagesFixed && Array.isArray(cfg.albumImages) && cfg.albumImages.length > 0 && albumTrack) {
       albumTrack.innerHTML = '';
       cfg.albumImages.forEach((srcVal, idx) => {
         const wrap = document.createElement('div');
@@ -1567,9 +1662,62 @@
     try {
       const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
       if (raw) {
-        applyLiveConfigPayload(JSON.parse(raw));
+        // Chi dung cache cho noi dung/bo cuc; tuyet doi khong hien anh tu cache cu.
+        applyLiveConfigPayload(JSON.parse(raw), { applyImages: false });
       }
     } catch (_) {}
+  }
+
+  function buildGitHubHTMLSnapshot(payload) {
+    // Tao ban HTML tinh: dua hai anh tren phong bi vao thang index.html.
+    // Nguoi xem tren may moi se co anh ngay tu lan tai HTML dau tien,
+    // khong phai doi Apps Script tra cau hinh moi hien anh.
+    const snapshot = document.documentElement.cloneNode(true);
+    snapshot.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    snapshot.querySelector('body')?.classList.remove('editing-mode');
+
+    ['intro_img_1', 'intro_img_2'].forEach(key => {
+      const img = snapshot.querySelector(`[data-cfg-img="${key}"]`);
+      const src = payload?.images?.[key];
+      if (!img || !src) return;
+      img.setAttribute('src', src);
+      img.setAttribute('loading', 'eager');
+      img.setAttribute('fetchpriority', 'high');
+      img.setAttribute('decoding', 'async');
+    });
+
+    // Dong goi URL hien tai cua tat ca anh vao HTML de may khach tai truc tiep.
+    // Dong bo src tu DOM dang hien thi sang ban snapshot truoc khi gui len backend.
+    const liveImages = Array.from(document.querySelectorAll('img'));
+    const snapshotImages = Array.from(snapshot.querySelectorAll('img'));
+    snapshotImages.forEach((img, index) => {
+      const liveImg = liveImages[index];
+      if (!liveImg) return;
+      const src = liveImg.getAttribute('src') || liveImg.src || '';
+      if (src) img.setAttribute('src', src);
+      img.removeAttribute('srcset');
+    });
+    const snapshotBody = snapshot.querySelector('body');
+    if (snapshotBody) snapshotBody.setAttribute('data-html-images-fixed', 'true');
+
+    const head = snapshot.querySelector('head');
+    if (head) {
+      head.querySelectorAll('link[data-intro-image-preload]').forEach(el => el.remove());
+      ['intro_img_1', 'intro_img_2'].forEach(key => {
+        const src = payload?.images?.[key];
+        if (!src || src.startsWith('data:')) return;
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = src;
+        link.setAttribute('data-intro-image-preload', key);
+        head.appendChild(link);
+      });
+      const stamp = head.querySelector('meta[name="wedding-config-updated"]');
+      if (stamp) stamp.setAttribute('content', String(Date.now()));
+    }
+
+    return '<!DOCTYPE html>\n' + snapshot.outerHTML;
   }
 
   async function saveConfigDirectlyOnline() {
@@ -1578,6 +1726,14 @@
       showMusicToast('Chưa gắn link Apps Script');
       return;
     }
+
+    // PIN is requested at save time and is never stored in the public HTML.
+    const adminPin = window.prompt('Nhập mã PIN quản trị để lưu thay đổi thiệp:');
+    if (adminPin === null || !adminPin.trim()) {
+      showMusicToast('Đã hủy thao tác lưu');
+      return;
+    }
+
     if (editing) toggleEditMode();
     rebuildCalendarGrid();
 
@@ -1606,16 +1762,19 @@
     } catch (_) {}
 
     try {
+      const htmlSnapshot = buildGitHubHTMLSnapshot(payload);
       await fetch(scriptURL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           type: 'config',
-          payload: payload
+          pin: adminPin.trim(),
+          payload: payload,
+          html: htmlSnapshot
         })
       });
-      showMusicToast('✓ Đã lưu trực tiếp! Link web tự cập nhật');
+      showMusicToast('✓ Đã gửi lưu cấu hình và cập nhật HTML. Hãy mở link khách mời để kiểm tra.');
       setTimeout(() => syncWishesFromServer(false), 900);
     } catch (_) {
       showMusicToast('⚠️ Lỗi mạng khi lưu lên web');
@@ -1655,6 +1814,7 @@
   /* CHỈ HIỂN THỊ LỜI CHÚC KHI ĐÃ CÓ TRÊN SHEET */
   async function syncWishesFromServer(showNotice = false) {
     if (!hasSharedBackend()) {
+      document.body.setAttribute('data-images-ready', 'true');
       sheetWishes = [];
       lastSeenSignature = '';
       if (tiktokLayer) tiktokLayer.innerHTML = '';
@@ -1666,12 +1826,17 @@
 
     try {
       const res = await fetch(`${scriptURL}?action=list&_t=${Date.now()}`, { method: 'GET', cache: 'no-store' });
-      if (!res.ok) return;
+      if (!res.ok) {
+        document.body.setAttribute('data-images-ready', 'true');
+        return;
+      }
       const data = await res.json();
 
       if (data && data.config && !editing) {
-        applyLiveConfigPayload(data.config);
+        applyLiveConfigPayload(data.config, { applyImages: true });
       }
+      // Den day, anh da duoc cap nhat tu cau hinh moi nhat (hoac giu nguyen URL trong HTML neu da dong goi).
+      document.body.setAttribute('data-images-ready', 'true');
 
       const rawRows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
       const cleanSheetList = rawRows.map(normalizeRowItem).filter(Boolean);
@@ -1695,6 +1860,7 @@
         showMusicToast(cleanSheetList.length ? `Có ${cleanSheetList.length} lời chúc trên Sheet` : 'Sheet hiện chưa có lời chúc');
       }
     } catch (_) {
+      document.body.setAttribute('data-images-ready', 'true');
       if (showNotice) {
         showMusicToast('Chưa kết nối được Sheet');
       }
@@ -2298,6 +2464,11 @@
     }
     syncWishesFromServer(false);
   }
+  function toggleIntroCurtain() {
+    const curtain = document.getElementById('introCurtain');
+    if (!curtain) return;
+    curtain.classList.toggle('open-curtain');
+  }
 
   const albumTrack = document.getElementById('perspectiveAlbumTrack');
   function updateSquarePerspective() {
@@ -2327,18 +2498,25 @@
     items.forEach(item => item.classList.toggle('is-focus', item === closestItem));
   }
 
-  albumTrack.addEventListener('scroll', updateSquarePerspective, { passive: true });
-  window.addEventListener('load', () => {
-    loadCachedConfigFromStorage();
-    petalsEnabled = (document.body.getAttribute('data-petals') || 'on') !== 'off';
-    updatePetalToggleUI();
-    updateMusicToggleUI();
-    rebuildCalendarGrid();
-    updateSquarePerspective();
-    revealVisibleElements();
-    syncSavedControls();
-    syncWishesFromServer(false);
-  });
+  if (albumTrack) {
+    albumTrack.addEventListener('scroll', updateSquarePerspective, { passive: true });
+  }
+ document.addEventListener('DOMContentLoaded', () => {
+  // Áp dụng cấu hình đã lưu ngay khi HTML được tải
+  loadCachedConfigFromStorage();
+
+  petalsEnabled = (document.body.getAttribute('data-petals') || 'on') !== 'off';
+
+  updatePetalToggleUI();
+  updateMusicToggleUI();
+  rebuildCalendarGrid();
+  updateSquarePerspective();
+  revealVisibleElements();
+  syncSavedControls();
+
+  // Đồng bộ ảnh và cấu hình mới nhất từ máy chủ
+  syncWishesFromServer(false);
+});
 
   if (isGuestLink) {
     const cleanName = guestParam.trim();
@@ -2365,7 +2543,8 @@
   }
   function closeMusicModal() { document.getElementById('musicModal').style.display = 'none'; }
 
-  document.getElementById('audioFilePicker').addEventListener('change', function(e) {
+  const audioFilePicker = document.getElementById('audioFilePicker');
+  if (audioFilePicker) audioFilePicker.addEventListener('change', function(e) {
     if (isGuestLink) return;
     const file = e.target.files[0];
     if (!file) return;
@@ -2496,7 +2675,8 @@
     document.getElementById(msgId).innerText = '✓ Đã sao chép: ' + val;
   }
 
-  document.getElementById('bottomWishForm').addEventListener('submit', async function(e) {
+  const bottomWishForm = document.getElementById('bottomWishForm');
+  if (bottomWishForm) bottomWishForm.addEventListener('submit', async function(e) {
     e.preventDefault();
     const nameInput = document.getElementById('bottomGuestName');
     const attendSelect = document.getElementById('bottomAttendSelect');
@@ -2535,6 +2715,11 @@
   let activeImg = null;
   const imgPicker = document.getElementById('imgPicker');
   const multiAlbumPicker = document.getElementById('multiAlbumPicker');
+  if (multiAlbumPicker) {
+    multiAlbumPicker.addEventListener('change', async function(e) {
+      // giữ nguyên logic xử lý ảnh album
+    });
+  }
 
   function compressImageFile(file, maxEdge = 960, quality = 0.8) {
     return new Promise((resolve) => {
@@ -2568,10 +2753,31 @@
   }
 
   function bindEditableImage(img) {
+    if (img.dataset.linkEditorBound === 'true') return;
+    img.dataset.linkEditorBound = 'true';
     img.addEventListener('click', function() {
-      if (!isGuestLink && editing) { activeImg = this; imgPicker.click(); }
-      else {
-        document.getElementById('lightboxImg').src = this.src;
+      if (!isGuestLink && editing) {
+        const currentSrc = this.getAttribute('src') || this.src || '';
+        const nextSrc = window.prompt(
+          'Dán link ảnh trực tiếp mới vào đây (https://...):',
+          currentSrc.startsWith('data:') ? '' : currentSrc
+        );
+        if (nextSrc === null) return;
+        const cleanSrc = nextSrc.trim();
+        if (!cleanSrc) {
+          showMusicToast('Chưa nhập link ảnh. Ảnh được giữ nguyên.');
+          return;
+        }
+        if (!/^https?:\/\//i.test(cleanSrc)) {
+          showMusicToast('Link ảnh phải bắt đầu bằng https:// hoặc http://');
+          return;
+        }
+        this.setAttribute('src', cleanSrc);
+        this.removeAttribute('srcset');
+        showMusicToast('Đã thay ảnh xem trước. Nhấn Lưu Trực Tiếp Lên Web để cập nhật HTML.');
+      } else {
+        if (!this.getAttribute('src')) return;
+        document.getElementById('lightboxImg').src = this.getAttribute('src');
         document.getElementById('lightbox').style.display = 'flex';
       }
     });
@@ -2597,6 +2803,35 @@
     });
   }
 
+  function selectTextForFontSize(el) {
+    if (!editing || !el || el.matches('img, input, textarea, button, select')) return;
+    selectedTextElement = el.closest('[data-edit]') || el;
+    const range = document.getElementById('fontSizeRange');
+    const value = document.getElementById('fontSizeValue');
+    const current = parseFloat(getComputedStyle(selectedTextElement).fontSize) || 16;
+    if (range) range.value = String(Math.min(72, Math.max(8, Math.round(current))));
+    if (value) value.textContent = `${range ? range.value : Math.round(current)}px`;
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!editing) return;
+    const el = e.target.closest('[data-edit]');
+    if (el && !el.matches('img')) selectTextForFontSize(el);
+  }, true);
+
+  const fontSizeRange = document.getElementById('fontSizeRange');
+  if (fontSizeRange) {
+    fontSizeRange.addEventListener('input', function() {
+      if (!editing || !selectedTextElement) {
+        showMusicToast('Hãy bật sửa và chạm vào đoạn chữ cần đổi cỡ');
+        return;
+      }
+      selectedTextElement.style.fontSize = `${this.value}px`;
+      const value = document.getElementById('fontSizeValue');
+      if (value) value.textContent = `${this.value}px`;
+    });
+  }
+
   function toggleEditMode() {
     if (isGuestLink) return;
     editing = !editing;
@@ -2606,6 +2841,7 @@
     btn.innerText = editing ? '✅ Đang Sửa (Chạm chữ/ảnh)' : '✏️ Bật Sửa Trực Tiếp';
     document.querySelectorAll('[data-edit]').forEach(el => { el.contentEditable = editing; });
     if (!editing) {
+      selectedTextElement = null;
       const block = document.querySelector('.after-hero-block');
       const curY = parseInt(block?.getAttribute('data-year'), 10) || 2027;
       const curM = parseInt(block?.getAttribute('data-month'), 10) || 1;
@@ -2616,49 +2852,140 @@
     }
   }
 
-  function triggerAddAlbumPhotos() {
-    if (isGuestLink) return;
-    multiAlbumPicker.click();
-  }
+  function triggerAddAlbumPhotos() { return; }
 
   multiAlbumPicker.addEventListener('change', async function(e) {
     if (isGuestLink) return;
+
     const files = Array.from(e.target.files || []);
+
     for (const file of files) {
       const compressed = await compressImageFile(file, 720, 0.78);
+
       const wrap = document.createElement('div');
       wrap.className = 'square-slide-item';
+
       const img = document.createElement('img');
       img.className = 'editable-img';
-      img.src = compressed;
+      img.setAttribute('src', compressed);
       img.alt = 'Ảnh album vuông';
+
       bindEditableImage(img);
       wrap.appendChild(img);
-      albumTrack.appendChild(wrap);
+      if (albumTrack) albumTrack.appendChild(wrap);
     }
+
     updateSquarePerspective();
     this.value = '';
   });
 
-  document.querySelectorAll('.editable-img').forEach(img => bindEditableImage(img));
+  // Anh trong thiep da duoc co dinh bang URL trong HTML; khong gan su kien sua anh.
 
-  document.querySelectorAll('.map-edit-link').forEach(link => {
-    link.addEventListener('click', function(e) {
-      if (!isGuestLink && editing) {
-        e.preventDefault();
-        const url = prompt('Dán link Google Maps mới cho tiệc này:', this.href);
-        if (url) this.href = url;
+  const MAP_STORAGE_KEY = 'wedding_duong_thuy_2027_maps_v1';
+
+  function loadSavedMaps() {
+    try {
+      const raw = localStorage.getItem(MAP_STORAGE_KEY);
+      if (!raw) return;
+      const savedMaps = JSON.parse(raw);
+      Object.entries(savedMaps || {}).forEach(([key, url]) => {
+        const link = document.querySelector(`[data-cfg-map="${key}"]`);
+        if (link && typeof url === 'string' && /^https?:\/\//i.test(url.trim())) {
+          link.setAttribute('href', url.trim());
+          link.href = url.trim();
+        }
+      });
+    } catch (_) {}
+  }
+
+  function saveMapsToStorage() {
+    try {
+      const maps = {};
+      document.querySelectorAll('[data-cfg-map]').forEach(link => {
+        const key = link.getAttribute('data-cfg-map');
+        const href = (link.getAttribute('href') || link.href || '').trim();
+        if (key && href) maps[key] = href;
+      });
+      localStorage.setItem(MAP_STORAGE_KEY, JSON.stringify(maps));
+    } catch (_) {}
+  }
+
+  loadSavedMaps();
+
+  // Nut ban do: khi dang sua thi mo hop nhap link; khi xem binh thuong thi mo ban do.
+  // Xu ly truc tiep tren tung nut de khong phu thuoc vao thu tu cac event listener khac.
+  function handleMapButtonClick(event, mapLink) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    if (isGuestLink) return false;
+
+    const editMode = editing || document.body.classList.contains('editing-mode');
+    if (!editMode) {
+      const url = (mapLink.getAttribute('href') || '').trim();
+      if (url) window.open(url, '_blank', 'noopener');
+      return false;
+    }
+
+    // Mo khung sua ngay ben canh nut, khong dung window.prompt.
+    const oldEditor = mapLink.parentNode.querySelector('.map-inline-editor');
+    if (oldEditor) { oldEditor.remove(); mapLink.style.display = ''; }
+    const editor = document.createElement('div');
+    editor.className = 'map-inline-editor';
+    editor.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:8px auto;max-width:100%;';
+
+    const input = document.createElement('input');
+    input.type = 'url';
+    input.value = mapLink.getAttribute('href') || '';
+    input.placeholder = 'Dán link Google Maps mới vào đây';
+    input.setAttribute('aria-label', 'Link Google Maps mới');
+    input.style.cssText = 'box-sizing:border-box;width:min( min(82vw,360px),100% );padding:10px 12px;border:1px solid #b7791f;border-radius:10px;font-size:14px;background:#fff;color:#333;';
+
+    const save = document.createElement('button');
+    save.type = 'button'; save.textContent = 'Lưu link';
+    save.style.cssText = 'padding:10px 14px;border:0;border-radius:20px;background:#8b151b;color:#fff;font-weight:700;cursor:pointer;';
+    const cancel = document.createElement('button');
+    cancel.type = 'button'; cancel.textContent = 'Huỷ';
+    cancel.style.cssText = 'padding:10px 14px;border:1px solid #d8b8bd;border-radius:20px;background:#fff;color:#8b151b;cursor:pointer;';
+
+    save.addEventListener('click', function () {
+      let nextUrl = input.value.trim();
+      if (!nextUrl) { input.focus(); input.setCustomValidity('Vui lòng dán link bản đồ.'); input.reportValidity(); return; }
+      if (!/^https?:\/\//i.test(nextUrl)) nextUrl = 'https://' + nextUrl;
+      try {
+        const parsed = new URL(nextUrl);
+        if (!/^https?:$/.test(parsed.protocol)) throw new Error('invalid URL');
+        mapLink.setAttribute('href', parsed.href);
+        mapLink.href = parsed.href;
+        saveMapsToStorage();
+        if (typeof lastConfigSignature !== 'undefined') lastConfigSignature = '';
+        editor.remove(); mapLink.style.display = '';
+        showMusicToast('✓ Đã đổi link bản đồ. Nhấn “Lưu Trực Tiếp Lên Web” để lưu lên web.');
+      } catch (_) {
+        input.setCustomValidity('Link không hợp lệ. Hãy dán link Google Maps đầy đủ.');
+        input.reportValidity(); input.focus();
       }
     });
-  });
+    cancel.addEventListener('click', function () { editor.remove(); mapLink.style.display = ''; });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') save.click(); if (e.key === 'Escape') cancel.click(); });
+
+    mapLink.style.display = 'none';
+    editor.append(input, save, cancel);
+    mapLink.insertAdjacentElement('afterend', editor);
+    input.focus(); input.select();
+    return false;
+  }
 
   imgPicker.addEventListener('change', async function(e) {
     if (isGuestLink) return;
+
     const f = e.target.files[0];
     if (!f || !activeImg) return;
+
     const compressed = await compressImageFile(f, 960, 0.8);
-    activeImg.src = compressed;
+
+    activeImg.setAttribute('src', compressed);
+
     this.value = '';
+    activeImg = null;
   });
 
   function downloadCleanHTML() {
