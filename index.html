@@ -973,7 +973,7 @@
     /* Hien thi ngay cac anh da co URL trong HTML; khong an anh trong luc cho may chu phan hoi. */
   </style>
 </head>
-<body data-motion="smooth" data-petals="on">
+<body data-motion="smooth" data-petals="on" data-html-images-fixed="true">
 
 <canvas id="petalCanvas"></canvas>
 <div id="tiktokCommentLayer" aria-hidden="true"></div>
@@ -1015,7 +1015,7 @@
     <div class="couple-script-title motion-text" style="--delay: 140ms;" data-edit data-cfg-id="hero_couple">Văn Dưỡng &amp; Thu Thuỷ</div>
 
     <div class="main-photo-wrap motion-photo" style="--delay: 220ms;">
-      <img class="editable-img" data-cfg-img="hero_main_img" alt="Ảnh cô dâu chú rể">
+      <img data-cfg-img="hero_main_img" alt="Ảnh cô dâu chú rể" src="https://hp-wedding.github.io/thiep-cuoi/anh-bia.jpg" loading="eager" decoding="async">
       <span class="corner-heart">♥</span>
     </div>
   </div>
@@ -1043,7 +1043,7 @@
 
     <div class="family-row">
       <div class="portrait-frame motion-photo" style="--delay: 140ms;">
-        <img class="editable-img" data-cfg-img="groom_portrait" alt="Ảnh chú rể">
+        <img data-cfg-img="groom_portrait" alt="Ảnh chú rể" src="PASTE_DIRECT_IMAGE_URL_GROOM_PORTRAIT" loading="eager" decoding="async">
       </div>
       <div class="fam-info-col motion-text" style="--delay: 220ms;">
         <div>
@@ -1071,7 +1071,7 @@
         </div>
       </div>
       <div class="portrait-frame motion-photo" style="--delay: 140ms;">
-        <img class="editable-img" data-cfg-img="bride_portrait" alt="Ảnh cô dâu">
+        <img data-cfg-img="bride_portrait" alt="Ảnh cô dâu" src="PASTE_DIRECT_IMAGE_URL_BRIDE_PORTRAIT" loading="eager" decoding="async">
       </div>
     </div>
   </div>
@@ -1084,14 +1084,14 @@
 
     <div class="trio-photos">
       <div class="trio-item motion-photo" style="--delay: 100ms;">
-        <img class="editable-img" data-cfg-img="trio_img_1" alt="Ảnh đôi 1">
+        <img data-cfg-img="trio_img_1" alt="Ảnh đôi 1" src="PASTE_DIRECT_IMAGE_URL_TRIO_1" loading="eager" decoding="async">
       </div>
       <div class="trio-item motion-photo" style="--delay: 180ms;">
-        <img class="editable-img" data-cfg-img="trio_img_2" alt="Ảnh đôi 2">
+        <img data-cfg-img="trio_img_2" alt="Ảnh đôi 2" src="PASTE_DIRECT_IMAGE_URL_TRIO_2" loading="eager" decoding="async">
         <span class="mini-heart">♥</span>
       </div>
       <div class="trio-item motion-photo" style="--delay: 260ms;">
-        <img class="editable-img" data-cfg-img="trio_img_3" alt="Ảnh đôi 3">
+        <img data-cfg-img="trio_img_3" alt="Ảnh đôi 3" src="PASTE_DIRECT_IMAGE_URL_TRIO_3" loading="eager" decoding="async">
       </div>
     </div>
 
@@ -1142,23 +1142,23 @@
 
     <div class="perspective-album-track motion-photo" style="--delay: 200ms;" id="perspectiveAlbumTrack">
       <div class="square-slide-item is-focus">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600" alt="Ảnh vuông 1">
+        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_1" alt="Ảnh vuông 1">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600" alt="Ảnh vuông 2">
+        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_2" alt="Ảnh vuông 2">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600" alt="Ảnh vuông 3">
+        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_3" alt="Ảnh vuông 3">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600" alt="Ảnh vuông 4">
+        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_4" alt="Ảnh vuông 4">
       </div>
       <div class="square-slide-item">
-        <img class="editable-img" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=600" alt="Ảnh vuông 5">
+        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_5" alt="Ảnh vuông 5">
       </div>
     </div>
 
-    <button type="button" class="add-album-btn" onclick="triggerAddAlbumPhotos()">➕ Thêm Ảnh Vào Album</button>
+    <button type="button" class="add-album-btn" disabled title="Ảnh album được cố định trong mã HTML">Ảnh album cố định trong HTML</button>
     <input type="file" id="multiAlbumPicker" accept="image/*" multiple style="display:none">
   </div>
 
@@ -1176,7 +1176,7 @@
       <div class="bank-panel" id="bankPanel">
         <div class="qr-row-horizontal">
           <div class="qr-col-card">
-            <img class="editable-img" data-cfg-img="qr_groom" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiChuReVanDuong" alt="QR Chú Rể">
+            <img data-cfg-img="qr_groom" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiChuReVanDuong" alt="QR Chú Rể">
             <div class="bank-tag" data-edit data-cfg-id="bank1_tag">Chú Rể</div>
             <div class="bank-owner" data-edit data-cfg-id="bank1_owner">VAN DUONG</div>
             <div class="bank-sub-info" data-edit data-cfg-id="bank1_name">Vietcombank</div>
@@ -1186,7 +1186,7 @@
           </div>
 
           <div class="qr-col-card">
-            <img class="editable-img" data-cfg-img="qr_bride" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiCoDauThuThuy" alt="QR Cô Dâu">
+            <img data-cfg-img="qr_bride" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiCoDauThuThuy" alt="QR Cô Dâu">
             <div class="bank-tag" data-edit data-cfg-id="bank2_tag">Cô Dâu</div>
             <div class="bank-owner" data-edit data-cfg-id="bank2_owner">THU THUY</div>
             <div class="bank-sub-info" data-edit data-cfg-id="bank2_name">Techcombank</div>
@@ -1201,7 +1201,7 @@
 
   <!-- 6. TRANG CUỐI CẢM ƠN -->
   <div class="thankyou-section reveal-on-scroll">
-    <img class="editable-img thankyou-bg-img" data-cfg-img="thankyou_bg" alt="Ảnh nền trang cảm ơn">
+    <img data-cfg-img="thankyou_bg" alt="Ảnh nền trang cảm ơn" src="PASTE_DIRECT_IMAGE_URL_THANKYOU_BG" loading="eager" decoding="async">
     <div class="thankyou-scrim"></div>
     <div class="thankyou-content">
       <div class="thankyou-script motion-text" style="--delay: 80ms;" data-edit data-cfg-id="ty_script">Thank You!</div>
@@ -1434,10 +1434,6 @@
   
 async function clearAllWishesPermanently() {
   if (isGuestLink) return;
-  if (!hasSharedBackend()) {
-    showMusicToast('Chưa gắn link Apps Script nhà gái');
-    return;
-  }
 
   const confirmDelete = window.confirm(
     'CẢNH BÁO: Bạn có chắc chắn muốn xóa toàn bộ lời chúc và xác nhận tham dự trong Google Sheets không? Dữ liệu đã xóa không thể khôi phục.'
@@ -2837,11 +2833,11 @@ const albumImages = Array.from(
   }
 
   function triggerAddAlbumPhotos() {
-    if (isGuestLink) return;
-    multiAlbumPicker.click();
+    return; // Ảnh album được cố định bằng URL trong HTML.
   }
 
   multiAlbumPicker.addEventListener('change', async function(e) {
+    return; // Không cho thêm/thay ảnh album từ giao diện.
     if (isGuestLink) return;
 
     const files = Array.from(e.target.files || []);
@@ -2866,7 +2862,7 @@ const albumImages = Array.from(
     this.value = '';
   });
 
-  document.querySelectorAll('.editable-img').forEach(img => bindEditableImage(img));
+  // Ảnh được cố định trong HTML: không gắn sự kiện sửa ảnh.
 
   document.querySelectorAll('.map-edit-link').forEach(link => {
     link.addEventListener('click', function(e) {
