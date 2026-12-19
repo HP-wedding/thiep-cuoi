@@ -893,7 +893,7 @@
       white-space: nowrap;
     }
 
-    #linkModal, #musicModal, #motionModal, #datePickerModal, #rsvpListModal {
+    #linkModal, #motionModal, #datePickerModal, #rsvpListModal {
       position: fixed; inset: 0; background: rgba(30, 12, 17, 0.72);
       z-index: 10001; display: none; align-items: center; justify-content: center; padding: 18px;
     }
@@ -947,8 +947,7 @@
     .editor-bar { position: fixed; bottom: 112px; left: 18px; display: flex; flex-direction: column; gap: 7px; z-index: 10000; }
     body.guest-view .editor-bar,
     body.guest-view #linkModal,
-    body.guest-view #musicModal,
-    body.guest-view #motionModal,
+    body.guest-view     body.guest-view #motionModal,
     body.guest-view #datePickerModal,
     body.guest-view #rsvpListModal { display: none !important; }
 
@@ -1294,23 +1293,6 @@
   </div>
 </div>
 
-<!-- MODAL ĐỔI NHẠC NỀN (CHỈ CHỌN TỆP TỪ MÁY) -->
-<div id="musicModal" onclick="if(event.target===this) closeMusicModal()">
-  <div class="modal-box">
-    <h3>Đổi Nhạc Nền Thiệp Cưới</h3>
-    <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
-      Chọn tệp nhạc từ máy tính hoặc điện thoại để phát cho thiệp cưới.
-    </p>
-    <label for="audioFilePicker" style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 6px;">Chọn tệp nhạc (.mp3, .m4a, .wav):</label>
-    <input type="file" id="audioFilePicker" accept="audio/*">
-
-    <p id="musicStatusText" style="font-size: 11.5px; color: #15803d; margin-top: 8px; font-weight: 600;"></p>
-
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
-      <button type="button" class="btn" style="margin-top: 0; background: #0369a1;" onclick="previewAudio()">▶ Nghe Thử</button>
-      <button type="button" class="btn" style="margin-top: 0; background: #6b5a5f;" onclick="closeMusicModal()">Đóng</button>
-    </div>
-  </div>
 </div>
 
 <!-- MODAL CHỌN HIỆU ỨNG -->
@@ -1349,9 +1331,7 @@
 
 <div class="music-toast" id="musicToast" role="status" aria-live="polite"></div>
 
-<audio id="bgMusic" loop preload="auto" src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3">
-  <source src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" loop preload="auto" src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3"></audio>
 <div class="floating-btns">
   <button type="button" class="float-btn" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt hoa rơi">🌸</button>
   <button type="button" class="float-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
@@ -1366,7 +1346,6 @@
     <span id="fontSizeValue" style="min-width:34px;text-align:right;font-weight:700;">16px</span>
   </div>
   <button type="button" class="ed-btn ed-date" onclick="openDatePickerModal()">📅 Chọn Ngày / Tháng / Năm</button>
-  <button type="button" class="ed-btn ed-music" onclick="openMusicModal()">🎵 Đổi Nhạc Nền</button>
   <button type="button" class="ed-btn ed-sub" onclick="openMotionModal()">✨ Hiệu Ứng Chuyển Động</button>
   <button type="button" class="ed-btn ed-clear" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
   <button type="button" class="ed-btn ed-download" onclick="downloadCleanHTML()">📥 Tải File Dự Phòng</button>
@@ -1540,7 +1519,7 @@ const albumImages = Array.from(
       maps,
       calendar,
       motion,
-      audioSrc: (document.body.getAttribute('data-locked-audio') || '').trim() || (audioSrc && audioSrc !== window.location.href ? audioSrc : '')
+      audioSrc: 'https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3'
     };
   }
 
@@ -1631,21 +1610,7 @@ const albumImages = Array.from(
       rebuildCalendarGrid();
     }
 
-    // Khóa link nhạc trực tiếp để cấu hình cũ từ máy chủ/cache không ghi đè làm dừng hoặc đổi sang nhạc cũ
-    const lockedAudio = (document.body.getAttribute('data-locked-audio') || '').trim();
-    if (!lockedAudio && typeof cfg.audioSrc === 'string') {
-      const currentAttr = (music.getAttribute('src') || '').trim();
-      if (cfg.audioSrc && currentAttr !== cfg.audioSrc) {
-        const wasPlaying = !music.paused;
-        music.pause();
-        music.src = cfg.audioSrc;
-        music.load();
-        if (wasPlaying) {
-          music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
-        } else {
-          updateMusicToggleUI();
-        }
-      }
+        enforceFixedMusic();
     }
 
     if (isGuestLink) {
@@ -2510,6 +2475,7 @@ const albumImages = Array.from(
   revealVisibleElements();
   syncSavedControls();
 
+  enforceFixedMusic();
   // Tải sẵn nhạc trực tiếp để không bị trễ khi người nhận bấm Mở Thiệp
   if (hasAudioSource()) {
     try { music.load(); } catch (_) {}
@@ -2557,36 +2523,18 @@ const albumImages = Array.from(
     if (speedSel) speedSel.value = currentSpeed.trim();
   }
 
-  /* QUẢN LÝ ĐỔI NHẠC NỀN (CHỈ CHỌN TỆP TỪ MÁY) */
-  function openMusicModal() {
-    if (isGuestLink) return;
-    document.getElementById('musicModal').style.display = 'flex';
-  }
-  function closeMusicModal() { document.getElementById('musicModal').style.display = 'none'; }
-
-  const audioFilePicker = document.getElementById('audioFilePicker');
-  if (audioFilePicker) audioFilePicker.addEventListener('change', function(e) {
-    if (isGuestLink) return;
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
+  const FIXED_MUSIC_URL = 'https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3';
+  function enforceFixedMusic() {
+    const cur = (music.getAttribute('src') || '').trim();
+    if (cur !== FIXED_MUSIC_URL) {
       music.pause();
-      music.currentTime = 0;
-      document.body.setAttribute('data-locked-audio', '');
-      music.src = ev.target.result;
+      music.setAttribute('src', FIXED_MUSIC_URL);
       music.load();
-      music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
-      document.getElementById('musicStatusText').innerText = '✓ Đã nạp tệp nhạc: ' + file.name;
-    };
-    reader.readAsDataURL(file);
-  });
-
-  function previewAudio() {
-    if (!hasAudioSource()) {
-      document.getElementById('musicStatusText').innerText = '⚠️ Bạn hãy chọn tệp nhạc từ máy trước nhé.';
-      return;
     }
+  }
+  function openMusicModal() { showMusicToast('Nhạc nền đã được khóa cố định'); }
+  function closeMusicModal() {}
+  function previewAudio() { enforceFixedMusic(); music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI); }
     music.play().then(() => {
       updateMusicToggleUI();
       document.getElementById('musicStatusText').innerText = '▶ Đang phát thử nhạc nền...';
@@ -2661,15 +2609,7 @@ const albumImages = Array.from(
   setInterval(updateCountdownDisplay, 1000);
 
   function toggleMusic() {
-    if (!hasAudioSource()) {
-      updateMusicToggleUI();
-      if (!isGuestLink) {
-        openMusicModal();
-      } else {
-        showMusicToast('Thiệp chưa có nhạc nền');
-      }
-      return;
-    }
+    enforceFixedMusic();
     if (!music.paused) {
       music.pause();
       updateMusicToggleUI();
@@ -2931,7 +2871,6 @@ const albumImages = Array.from(
     if (isGuestLink) return;
     if (editing) toggleEditMode();
     rebuildCalendarGrid();
-    closeMusicModal();
     closeMotionModal();
     closeDatePickerModal();
     closeLinkModal();
