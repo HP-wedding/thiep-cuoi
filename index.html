@@ -11,7 +11,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="audio" href="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3" type="audio/mpeg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Save The Date - Văn Dưỡng & Thu Thuỷ</title>
@@ -893,7 +892,7 @@
       white-space: nowrap;
     }
 
-    #linkModal, #motionModal, #datePickerModal, #rsvpListModal {
+    #linkModal, #musicModal, #motionModal, #datePickerModal, #rsvpListModal {
       position: fixed; inset: 0; background: rgba(30, 12, 17, 0.72);
       z-index: 10001; display: none; align-items: center; justify-content: center; padding: 18px;
     }
@@ -947,7 +946,8 @@
     .editor-bar { position: fixed; bottom: 112px; left: 18px; display: flex; flex-direction: column; gap: 7px; z-index: 10000; }
     body.guest-view .editor-bar,
     body.guest-view #linkModal,
-    body.guest-view     body.guest-view #motionModal,
+    body.guest-view #musicModal,
+    body.guest-view #motionModal,
     body.guest-view #datePickerModal,
     body.guest-view #rsvpListModal { display: none !important; }
 
@@ -971,9 +971,19 @@
     body:not(.guest-view).editing-mode [data-edit] { outline: 1.5px dashed #d97706; background: rgba(255, 248, 220, 0.65); cursor: text; }
     body:not(.guest-view).editing-mode img { outline: 2.5px dashed #2563eb; cursor: pointer; }
     /* Hien thi ngay cac anh da co URL trong HTML; khong an anh trong luc cho may chu phan hoi. */
+    img[data-cfg-img="thankyou_bg"] {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    object-position: center center;
+    margin: 0 auto;
+}
   </style>
 </head>
-<body data-motion="smooth" data-petals="on" data-html-images-fixed="true" data-locked-audio="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3">
+<body data-motion="smooth" data-petals="on" data-html-images-fixed="true">
 
 <canvas id="petalCanvas"></canvas>
 <div id="tiktokCommentLayer" aria-hidden="true"></div>
@@ -1015,7 +1025,7 @@
     <div class="couple-script-title motion-text" style="--delay: 140ms;" data-edit data-cfg-id="hero_couple">Văn Dưỡng &amp; Thu Thuỷ</div>
 
     <div class="main-photo-wrap motion-photo" style="--delay: 220ms;">
-      <img data-cfg-img="hero_main_img" alt="Ảnh cô dâu chú rể" src="https://hp-wedding.github.io/thiep-cuoi/anh-bia.jpg" loading="eager" decoding="async">
+      <img data-cfg-img="hero_main_img" alt="Ảnh cô dâu chú rể" src="https://cdn.phototourl.com/anon/2026-12-19-eaa82961-1e50-4e9f-b90a-bcad5dc4f64c.jpg" loading="eager" decoding="async">
       <span class="corner-heart">♥</span>
     </div>
   </div>
@@ -1043,7 +1053,7 @@
 
     <div class="family-row">
       <div class="portrait-frame motion-photo" style="--delay: 140ms;">
-        <img data-cfg-img="groom_portrait" alt="Ảnh chú rể" src="PASTE_DIRECT_IMAGE_URL_GROOM_PORTRAIT" loading="eager" decoding="async">
+        <img data-cfg-img="groom_portrait" alt="Ảnh chú rể" src="https://cdn.phototourl.com/anon/2026-12-19-a11eb492-3ce7-4bac-a9e6-d15af38788ba.jpg" loading="eager" decoding="async">
       </div>
       <div class="fam-info-col motion-text" style="--delay: 220ms;">
         <div>
@@ -1071,7 +1081,7 @@
         </div>
       </div>
       <div class="portrait-frame motion-photo" style="--delay: 140ms;">
-        <img data-cfg-img="bride_portrait" alt="Ảnh cô dâu" src="PASTE_DIRECT_IMAGE_URL_BRIDE_PORTRAIT" loading="eager" decoding="async">
+        <img data-cfg-img="bride_portrait" alt="Ảnh cô dâu" src="https://cdn.phototourl.com/anon/2026-12-19-37af09d6-1f3a-4707-87ea-82f217abec7e.jpg" loading="eager" decoding="async">
       </div>
     </div>
   </div>
@@ -1084,14 +1094,14 @@
 
     <div class="trio-photos">
       <div class="trio-item motion-photo" style="--delay: 100ms;">
-        <img data-cfg-img="trio_img_1" alt="Ảnh đôi 1" src="PASTE_DIRECT_IMAGE_URL_TRIO_1" loading="eager" decoding="async">
+        <img data-cfg-img="trio_img_1" alt="Ảnh đôi 1" src="https://cdn.phototourl.com/anon/2026-12-19-8c2d06c3-a817-44d1-ba08-6dd5d971d07a.jpg" loading="eager" decoding="async">
       </div>
       <div class="trio-item motion-photo" style="--delay: 180ms;">
-        <img data-cfg-img="trio_img_2" alt="Ảnh đôi 2" src="PASTE_DIRECT_IMAGE_URL_TRIO_2" loading="eager" decoding="async">
+        <img data-cfg-img="trio_img_2" alt="Ảnh đôi 2" src="https://cdn.phototourl.com/anon/2026-12-19-dc84a066-7cf8-4fd2-b6d2-b0b4bd814077.jpg" loading="eager" decoding="async">
         <span class="mini-heart">♥</span>
       </div>
       <div class="trio-item motion-photo" style="--delay: 260ms;">
-        <img data-cfg-img="trio_img_3" alt="Ảnh đôi 3" src="PASTE_DIRECT_IMAGE_URL_TRIO_3" loading="eager" decoding="async">
+        <img data-cfg-img="trio_img_3" alt="Ảnh đôi 3" src="https://cdn.phototourl.com/anon/2026-12-19-284a5d29-0003-43e6-9290-8b27cdfec90b.jpg" loading="eager" decoding="async">
       </div>
     </div>
 
@@ -1142,19 +1152,34 @@
 
     <div class="perspective-album-track motion-photo" style="--delay: 200ms;" id="perspectiveAlbumTrack">
       <div class="square-slide-item is-focus">
-        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_1" alt="Ảnh vuông 1">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-c5cb3c2b-b999-43c1-92df-017862d5e599.jpg" alt="Ảnh vuông 1">
       </div>
       <div class="square-slide-item">
-        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_2" alt="Ảnh vuông 2">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-3598b49d-4a27-4d6d-9a7a-d35bdd8d1c24.jpg" alt="Ảnh vuông 2">
       </div>
       <div class="square-slide-item">
-        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_3" alt="Ảnh vuông 3">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-cbb47af5-b17f-456c-a71d-bd6ca244bd21.jpg" alt="Ảnh vuông 3">
       </div>
       <div class="square-slide-item">
-        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_4" alt="Ảnh vuông 4">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-e62f8ec5-74ba-4da4-be3c-0bd9d8b189c3.jpg" alt="Ảnh vuông 4">
       </div>
       <div class="square-slide-item">
-        <img src="PASTE_DIRECT_IMAGE_URL_ALBUM_5" alt="Ảnh vuông 5">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-e2bbdcea-e9a3-44fe-a984-6f04ff8bb359.jpg" alt="Ảnh vuông 5">
+      </div>
+      <div class="square-slide-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-a3cf5534-7af3-43c1-aec4-7f2a0b829b6a.jpg" alt="Ảnh vuông 6">
+      </div>
+      <div class="square-slide-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-f9e03276-36b0-4075-9a70-3bd643fcc22b.jpg" alt="Ảnh vuông 7">
+      </div>
+      <div class="square-slide-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-52dd68b5-6b61-4da7-995b-1276f2e57714.jpg" alt="Ảnh vuông 8">
+      </div>
+      <div class="square-slide-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-18c2cf44-23b7-40f7-aceb-29b69290b18f.jpg" alt="Ảnh vuông 9">
+      </div>
+      <div class="square-slide-item">
+        <img src="https://cdn.phototourl.com/anon/2026-12-19-072f134a-ef17-449a-8da0-27600e662a35.jpg" alt="Ảnh vuông 10">
       </div>
     </div>
 
@@ -1176,7 +1201,7 @@
       <div class="bank-panel" id="bankPanel">
         <div class="qr-row-horizontal">
           <div class="qr-col-card">
-            <img data-cfg-img="qr_groom" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiChuReVanDuong" alt="QR Chú Rể">
+            <img data-cfg-img="qr_groom" src="https://cdn.phototourl.com/anon/2026-12-19-c46dbfe9-c9e6-4156-adcf-7243e08e30ff.jpg" alt="QR Chú Rể">
             <div class="bank-tag" data-edit data-cfg-id="bank1_tag">Chú Rể</div>
             <div class="bank-owner" data-edit data-cfg-id="bank1_owner">VAN DUONG</div>
             <div class="bank-sub-info" data-edit data-cfg-id="bank1_name">Vietcombank</div>
@@ -1186,7 +1211,7 @@
           </div>
 
           <div class="qr-col-card">
-            <img data-cfg-img="qr_bride" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MungCuoiCoDauThuThuy" alt="QR Cô Dâu">
+            <img data-cfg-img="qr_bride" src="https://cdn.phototourl.com/anon/2026-12-19-dbaa570a-d5f8-4692-b6d6-e9418d2548fe.jpg" alt="QR Cô Dâu">
             <div class="bank-tag" data-edit data-cfg-id="bank2_tag">Cô Dâu</div>
             <div class="bank-owner" data-edit data-cfg-id="bank2_owner">THU THUY</div>
             <div class="bank-sub-info" data-edit data-cfg-id="bank2_name">Techcombank</div>
@@ -1201,7 +1226,7 @@
 
   <!-- 6. TRANG CUỐI CẢM ƠN -->
   <div class="thankyou-section reveal-on-scroll">
-    <img class="thankyou-bg-img" data-cfg-img="thankyou_bg" alt="Ảnh nền trang cảm ơn" src="https://cdn.phototourl.com/anon/2026-12-19-fd4baaec-7070-431c-af6a-e2e376e8b4e2.jpg" loading="eager" decoding="async">
+    <img data-cfg-img="thankyou_bg" alt="Ảnh nền trang cảm ơn" src="https://cdn.phototourl.com/anon/2026-12-19-fd4baaec-7070-431c-af6a-e2e376e8b4e2.jpg" loading="eager" decoding="async">
     <div class="thankyou-scrim"></div>
     <div class="thankyou-content">
       <div class="thankyou-script motion-text" style="--delay: 80ms;" data-edit data-cfg-id="ty_script">Thank You!</div>
@@ -1244,7 +1269,6 @@
     <div class="rsvp-record-list" id="rsvpRecordList"></div>
     <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
       <button type="button" class="btn" style="margin-top: 0; background: #0369a1;" onclick="syncWishesFromServer(true)">🔄 Làm Mới</button>
-      <button type="button" class="btn" style="margin-top: 0; background: #991b1b;" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
       <button type="button" class="btn" style="margin-top: 0; background: #991b1b;" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
 <button type="button" class="btn" style="margin-top: 0; background: #b91c1c;" onclick="clearAllWishesPermanently()">🗑️ XÓA HẲN DỮ LIỆU</button>
       <button type="button" class="btn" style="margin-top: 0; background: #6b5a5f;" onclick="closeRsvpListModal()">Đóng</button>
@@ -1293,6 +1317,23 @@
   </div>
 </div>
 
+<!-- MODAL ĐỔI NHẠC NỀN (CHỈ CHỌN TỆP TỪ MÁY) -->
+<div id="musicModal" onclick="if(event.target===this) closeMusicModal()">
+  <div class="modal-box">
+    <h3>Đổi Nhạc Nền Thiệp Cưới</h3>
+    <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">
+      Chọn tệp nhạc từ máy tính hoặc điện thoại để phát cho thiệp cưới.
+    </p>
+    <label for="audioFilePicker" style="font-size: 12px; font-weight: 600; display:block; margin-bottom: 6px;">Chọn tệp nhạc (.mp3, .m4a, .wav):</label>
+    <input type="file" id="audioFilePicker" accept="audio/*">
+
+    <p id="musicStatusText" style="font-size: 11.5px; color: #15803d; margin-top: 8px; font-weight: 600;"></p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+      <button type="button" class="btn" style="margin-top: 0; background: #0369a1;" onclick="previewAudio()">▶ Nghe Thử</button>
+      <button type="button" class="btn" style="margin-top: 0; background: #6b5a5f;" onclick="closeMusicModal()">Đóng</button>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL CHỌN HIỆU ỨNG -->
@@ -1331,7 +1372,7 @@
 
 <div class="music-toast" id="musicToast" role="status" aria-live="polite"></div>
 
-<audio id="bgMusic" loop preload="auto" src="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3"></audio>
+<audio id="bgMusic" loop preload="auto"></audio>
 <div class="floating-btns">
   <button type="button" class="float-btn" id="petalToggleBtn" onclick="togglePetals()" title="Bật/Tắt hoa rơi">🌸</button>
   <button type="button" class="float-btn" id="musicToggleBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc">🎵</button>
@@ -1346,6 +1387,7 @@
     <span id="fontSizeValue" style="min-width:34px;text-align:right;font-weight:700;">16px</span>
   </div>
   <button type="button" class="ed-btn ed-date" onclick="openDatePickerModal()">📅 Chọn Ngày / Tháng / Năm</button>
+  <button type="button" class="ed-btn ed-music" onclick="openMusicModal()">🎵 Đổi Nhạc Nền</button>
   <button type="button" class="ed-btn ed-sub" onclick="openMotionModal()">✨ Hiệu Ứng Chuyển Động</button>
   <button type="button" class="ed-btn ed-clear" onclick="clearLocalWishesOnly()">🗑️ Xoá Bộ Nhớ Tạm</button>
   <button type="button" class="ed-btn ed-download" onclick="downloadCleanHTML()">📥 Tải File Dự Phòng</button>
@@ -1519,7 +1561,7 @@ const albumImages = Array.from(
       maps,
       calendar,
       motion,
-      audioSrc: 'https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3'
+      audioSrc: audioSrc && audioSrc !== window.location.href ? audioSrc : ''
     };
   }
 
@@ -1610,7 +1652,13 @@ const albumImages = Array.from(
       rebuildCalendarGrid();
     }
 
-        enforceFixedMusic();
+    if (typeof cfg.audioSrc === 'string') {
+      const currentAttr = (music.getAttribute('src') || '').trim();
+      if (cfg.audioSrc && currentAttr !== cfg.audioSrc) {
+        music.src = cfg.audioSrc;
+        music.load();
+        updateMusicToggleUI();
+      }
     }
 
     if (isGuestLink) {
@@ -2475,35 +2523,9 @@ const albumImages = Array.from(
   revealVisibleElements();
   syncSavedControls();
 
-  enforceFixedMusic();
-  // Tải sẵn nhạc trực tiếp để không bị trễ khi người nhận bấm Mở Thiệp
-  if (hasAudioSource()) {
-    try { music.load(); } catch (_) {}
-  }
-
   // Đồng bộ ảnh và cấu hình mới nhất từ máy chủ
   syncWishesFromServer(false);
 });
-
-(function bindEarlyAudioUnlock() {
-  let unlocked = false;
-  let playLock = false;
-  const unlock = () => {
-    if (unlocked || playLock || !hasAudioSource()) return;
-    if (!music.paused) { unlocked = true; return; }
-    playLock = true;
-    music.play().then(() => {
-      unlocked = true;
-      playLock = false;
-      updateMusicToggleUI();
-    }).catch(() => {
-      playLock = false;
-      unlocked = false;
-    });
-  };
-  document.addEventListener('pointerdown', unlock, { passive: true, once: false });
-  document.addEventListener('keydown', unlock, { passive: true, once: false });
-})();
 
   if (isGuestLink) {
     const cleanName = guestParam.trim();
@@ -2523,18 +2545,33 @@ const albumImages = Array.from(
     if (speedSel) speedSel.value = currentSpeed.trim();
   }
 
-  const FIXED_MUSIC_URL = 'https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3';
-  function enforceFixedMusic() {
-    const cur = (music.getAttribute('src') || '').trim();
-    if (cur !== FIXED_MUSIC_URL) {
-      music.pause();
-      music.setAttribute('src', FIXED_MUSIC_URL);
-      music.load();
-    }
+  /* QUẢN LÝ ĐỔI NHẠC NỀN (CHỈ CHỌN TỆP TỪ MÁY) */
+  function openMusicModal() {
+    if (isGuestLink) return;
+    document.getElementById('musicModal').style.display = 'flex';
   }
-  function openMusicModal() { showMusicToast('Nhạc nền đã được khóa cố định'); }
-  function closeMusicModal() {}
-  function previewAudio() { enforceFixedMusic(); music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI); }
+  function closeMusicModal() { document.getElementById('musicModal').style.display = 'none'; }
+
+  const audioFilePicker = document.getElementById('audioFilePicker');
+  if (audioFilePicker) audioFilePicker.addEventListener('change', function(e) {
+    if (isGuestLink) return;
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      music.src = ev.target.result;
+      music.load();
+      music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
+      document.getElementById('musicStatusText').innerText = '✓ Đã nạp tệp nhạc: ' + file.name;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function previewAudio() {
+    if (!hasAudioSource()) {
+      document.getElementById('musicStatusText').innerText = '⚠️ Bạn hãy chọn tệp nhạc từ máy trước nhé.';
+      return;
+    }
     music.play().then(() => {
       updateMusicToggleUI();
       document.getElementById('musicStatusText').innerText = '▶ Đang phát thử nhạc nền...';
@@ -2609,7 +2646,15 @@ const albumImages = Array.from(
   setInterval(updateCountdownDisplay, 1000);
 
   function toggleMusic() {
-    enforceFixedMusic();
+    if (!hasAudioSource()) {
+      updateMusicToggleUI();
+      if (!isGuestLink) {
+        openMusicModal();
+      } else {
+        showMusicToast('Thiệp chưa có nhạc nền');
+      }
+      return;
+    }
     if (!music.paused) {
       music.pause();
       updateMusicToggleUI();
@@ -2871,6 +2916,7 @@ const albumImages = Array.from(
     if (isGuestLink) return;
     if (editing) toggleEditMode();
     rebuildCalendarGrid();
+    closeMusicModal();
     closeMotionModal();
     closeDatePickerModal();
     closeLinkModal();
