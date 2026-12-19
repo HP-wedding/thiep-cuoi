@@ -974,7 +974,7 @@
     /* Hien thi ngay cac anh da co URL trong HTML; khong an anh trong luc cho may chu phan hoi. */
   </style>
 </head>
-<body data-motion="smooth" data-petals="on" data-html-images-fixed="true">
+<body data-motion="smooth" data-petals="on" data-html-images-fixed="true" data-locked-audio="https://hp-wedding.github.io/thiep-cuoi/nhac-cuoi.mp3">
 
 <canvas id="petalCanvas"></canvas>
 <div id="tiktokCommentLayer" aria-hidden="true"></div>
@@ -1540,7 +1540,7 @@ const albumImages = Array.from(
       maps,
       calendar,
       motion,
-      audioSrc: audioSrc && audioSrc !== window.location.href ? audioSrc : ''
+      audioSrc: (document.body.getAttribute('data-locked-audio') || '').trim() || (audioSrc && audioSrc !== window.location.href ? audioSrc : '')
     };
   }
 
@@ -1631,12 +1631,20 @@ const albumImages = Array.from(
       rebuildCalendarGrid();
     }
 
-    if (typeof cfg.audioSrc === 'string') {
+    // Khóa link nhạc trực tiếp để cấu hình cũ từ máy chủ/cache không ghi đè làm dừng hoặc đổi sang nhạc cũ
+    const lockedAudio = (document.body.getAttribute('data-locked-audio') || '').trim();
+    if (!lockedAudio && typeof cfg.audioSrc === 'string') {
       const currentAttr = (music.getAttribute('src') || '').trim();
       if (cfg.audioSrc && currentAttr !== cfg.audioSrc) {
+        const wasPlaying = !music.paused;
+        music.pause();
         music.src = cfg.audioSrc;
         music.load();
-        updateMusicToggleUI();
+        if (wasPlaying) {
+          music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
+        } else {
+          updateMusicToggleUI();
+        }
       }
     }
 
@@ -2513,10 +2521,17 @@ const albumImages = Array.from(
 
 (function bindEarlyAudioUnlock() {
   let unlocked = false;
+  let playLock = false;
   const unlock = () => {
-    if (unlocked || !hasAudioSource()) return;
-    unlocked = true;
-    music.play().then(updateMusicToggleUI).catch(() => {
+    if (unlocked || playLock || !hasAudioSource()) return;
+    if (!music.paused) { unlocked = true; return; }
+    playLock = true;
+    music.play().then(() => {
+      unlocked = true;
+      playLock = false;
+      updateMusicToggleUI();
+    }).catch(() => {
+      playLock = false;
       unlocked = false;
     });
   };
@@ -2556,6 +2571,9 @@ const albumImages = Array.from(
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
+      music.pause();
+      music.currentTime = 0;
+      document.body.setAttribute('data-locked-audio', '');
       music.src = ev.target.result;
       music.load();
       music.play().then(updateMusicToggleUI).catch(updateMusicToggleUI);
