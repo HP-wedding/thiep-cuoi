@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <!-- WEDDING_CONFIG_SYNC -->
-<meta name="wedding-config-updated" content="1797738601805">
+<meta name="wedding-config-updated" content="1797603268627">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://hp-wedding.github.io/thiep-cuoi/">
 <meta property="og:title" content="Thiệp Mời Cưới – Dưỡng & Thủy">
@@ -635,10 +635,57 @@
     body.guest-view .add-album-btn { display: none !important; }
 
     #lightbox {
-      position: fixed; inset: 0; background: rgba(35, 12, 18, 0.92); z-index: 10000;
-      display: none; align-items: center; justify-content: center; padding: 20px;
+      position: fixed; inset: 0; background: rgba(25, 8, 13, 0.94); z-index: 10050;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0; overflow: hidden; touch-action: none; user-select: none;
     }
-    #lightbox img { max-width: 95%; max-height: 88vh; border-radius: 10px; border: 2px solid var(--gold); }
+    .lightbox-stage {
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: grab;
+    }
+    .lightbox-stage.is-dragging { cursor: grabbing; }
+    #lightboxImg {
+      max-width: 94vw; max-height: 82vh;
+      border-radius: 10px; border: 2px solid var(--gold);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+      touch-action: none;
+      -webkit-user-drag: none;
+    }
+    .lightbox-close {
+      position: fixed; top: 16px; right: 16px; z-index: 10060;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255, 249, 251, 0.18); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 20px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox-toolbar {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 10060;
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(36, 16, 22, 0.85);
+      border: 1px solid rgba(198, 156, 83, 0.7);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(8px);
+    }
+    .lightbox-tool-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255, 249, 251, 0.14); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 18px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-tool-btn:active { transform: scale(0.94); }
+    .lightbox-zoom-label {
+      min-width: 48px; text-align: center;
+      color: #fff6e2; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .zoomable-photo { cursor: zoom-in; }
 
     .btn {
       display: inline-block; padding: 9px 22px; background: var(--crimson); color: #fff;
@@ -1367,8 +1414,16 @@
   </div>
 </div>
 
-<div id="lightbox" onclick="this.style.display='none'">
-  <img id="lightboxImg" src="" alt="Phóng to">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+  <button type="button" class="lightbox-close" onclick="closeLightbox()" title="Đóng">✕</button>
+  <div class="lightbox-stage" id="lightboxStage">
+    <img id="lightboxImg" src="" alt="Phóng to">
+  </div>
+  <div class="lightbox-toolbar">
+    <button type="button" class="lightbox-tool-btn" onclick="stepLightboxZoom(-0.5)" title="Thu nhỏ">−</button>
+    <span class="lightbox-zoom-label" id="lightboxZoomLabel" onclick="resetLightboxZoom()" title="Đặt lại 100%">100%</span>
+    <button type="button" class="lightbox-tool-btn" onclick="stepLightboxZoom(0.5)" title="Phóng to">+</button>
+  </div>
 </div>
 
 <div class="music-toast" id="musicToast" role="status" aria-live="polite"></div>
@@ -3039,6 +3094,166 @@ const albumImages = Array.from(
 
     this.value = '';
     activeImg = null;
+  });
+
+
+  /* ===== XEM ẢNH & ZOOM (CHỈ ÁP DỤNG NGOÀI PHONG BÌ & TRANG CẢM ƠN) ===== */
+  const lbEl = document.getElementById('lightbox');
+  const lbStage = document.getElementById('lightboxStage');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbZoomLabel = document.getElementById('lightboxZoomLabel');
+
+  let lbScale = 1;
+  let lbX = 0;
+  let lbY = 0;
+  let lbDragging = false;
+  let lbStartX = 0;
+  let lbStartY = 0;
+  let lbPinchDist = 0;
+  let lbPinchScale = 1;
+
+  function applyLightboxTransform(smooth = false) {
+    if (!lbImg) return;
+    lbImg.style.transition = smooth ? 'transform 0.18s ease-out' : 'none';
+    lbImg.style.transform = `translate3d(${lbX}px, ${lbY}px, 0) scale(${lbScale})`;
+    if (lbZoomLabel) lbZoomLabel.textContent = `${Math.round(lbScale * 100)}%`;
+  }
+
+  function resetLightboxZoom() {
+    lbScale = 1;
+    lbX = 0;
+    lbY = 0;
+    applyLightboxTransform(true);
+  }
+
+  function stepLightboxZoom(delta) {
+    lbScale = Math.min(4, Math.max(1, +(lbScale + delta).toFixed(2)));
+    if (lbScale === 1) { lbX = 0; lbY = 0; }
+    applyLightboxTransform(true);
+  }
+
+  function openLightbox(src, altText) {
+    if (!lbEl || !lbImg || !src) return;
+    lbImg.src = src;
+    lbImg.alt = altText || 'Phóng to';
+    lbScale = 1;
+    lbX = 0;
+    lbY = 0;
+    applyLightboxTransform(false);
+    lbEl.style.display = 'flex';
+  }
+
+  function closeLightbox() {
+    if (!lbEl) return;
+    lbEl.style.display = 'none';
+    resetLightboxZoom();
+  }
+
+  if (lbStage && lbImg) {
+    // Nhấn ra nền tối để đóng
+    lbStage.addEventListener('click', (e) => {
+      if (e.target === lbStage) closeLightbox();
+    });
+
+    // Nhấn đúp để zoom nhanh 2.2x / đặt lại 1x
+    lbImg.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (lbScale > 1.05) {
+        resetLightboxZoom();
+      } else {
+        lbScale = 2.2;
+        applyLightboxTransform(true);
+      }
+    });
+
+    // Lăn chuột để zoom
+    lbStage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      stepLightboxZoom(delta);
+    }, { passive: false });
+
+    // Kéo ảnh khi đã phóng to (chuột)
+    lbStage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (lbScale <= 1) return;
+      lbDragging = true;
+      lbStartX = e.clientX - lbX;
+      lbStartY = e.clientY - lbY;
+      lbStage.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!lbDragging) return;
+      lbX = e.clientX - lbStartX;
+      lbY = e.clientY - lbStartY;
+      applyLightboxTransform(false);
+    });
+    window.addEventListener('pointerup', () => {
+      if (!lbDragging) return;
+      lbDragging = false;
+      lbStage.classList.remove('is-dragging');
+    });
+
+    // Hỗ trợ chụm/mở 2 ngón tay (pinch-to-zoom) và kéo trên điện thoại
+    function getTouchDist(t1, t2) {
+      return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    lbStage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        lbPinchDist = getTouchDist(e.touches[0], e.touches[1]);
+        lbPinchScale = lbScale;
+        lbDragging = false;
+      } else if (e.touches.length === 1 && lbScale > 1) {
+        lbDragging = true;
+        lbStartX = e.touches[0].clientX - lbX;
+        lbStartY = e.touches[0].clientY - lbY;
+      }
+    }, { passive: true });
+
+    lbStage.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && lbPinchDist > 0) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        lbScale = Math.min(4, Math.max(1, +(lbPinchScale * (dist / lbPinchDist)).toFixed(2)));
+        if (lbScale === 1) { lbX = 0; lbY = 0; }
+        applyLightboxTransform(false);
+      } else if (e.touches.length === 1 && lbDragging && lbScale > 1) {
+        e.preventDefault();
+        lbX = e.touches[0].clientX - lbStartX;
+        lbY = e.touches[0].clientY - lbStartY;
+        applyLightboxTransform(false);
+      }
+    }, { passive: false });
+
+    lbStage.addEventListener('touchend', () => {
+      lbDragging = false;
+      lbPinchDist = 0;
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lbEl && lbEl.style.display === 'flex') closeLightbox();
+  });
+
+  function isZoomExcludedImage(img) {
+    if (!img) return true;
+    if (img.id === 'lightboxImg') return true;
+    if (img.closest('#introCurtain')) return true; // 2 ảnh ngoài phong bì
+    if (img.getAttribute('data-cfg-img') === 'thankyou_bg') return true; // ảnh trang cảm ơn
+    return false;
+  }
+
+  document.querySelectorAll('img').forEach(img => {
+    if (isZoomExcludedImage(img)) return;
+    img.classList.add('zoomable-photo');
+    img.addEventListener('click', (e) => {
+      if (!isGuestLink && editing) return;
+      const src = img.getAttribute('src') || img.src || '';
+      if (!src) return;
+      e.stopPropagation();
+      openLightbox(src, img.alt);
+    });
   });
 
   function downloadCleanHTML() {
