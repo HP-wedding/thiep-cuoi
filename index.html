@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <!-- WEDDING_CONFIG_SYNC -->
-<meta name="wedding-config-updated" content="1797737718126">
+<meta name="wedding-config-updated" content="1797603268627">
   <meta property="og:type" content="website">
 <meta property="og:url" content="https://hp-wedding.github.io/thiep-cuoi/">
 <meta property="og:title" content="Thiệp Mời Cưới – Dưỡng & Thủy">
@@ -1535,7 +1535,8 @@ const albumImages = Array.from(
     const maps = {};
     document.querySelectorAll('[data-cfg-map]').forEach(link => {
       const key = link.getAttribute('data-cfg-map');
-      if (key && link.href) maps[key] = link.href;
+      const rawHref = (link.getAttribute('href') || link.href || '').trim();
+      if (key && rawHref) maps[key] = rawHref;
     });
 
     const block = document.querySelector('.after-hero-block');
@@ -1629,7 +1630,8 @@ const albumImages = Array.from(
     if (cfg.maps && typeof cfg.maps === 'object') {
       Object.entries(cfg.maps).forEach(([key, hrefVal]) => {
         const link = document.querySelector(`[data-cfg-map="${key}"]`);
-        if (link && hrefVal) link.href = hrefVal;
+        const clean = typeof hrefVal === 'string' ? hrefVal.trim() : '';
+        if (link && clean) link.setAttribute('href', clean);
       });
     }
 
@@ -1708,6 +1710,15 @@ const albumImages = Array.from(
       if (src) img.setAttribute('src', src);
       img.removeAttribute('srcset');
     });
+    // Đồng bộ link Google Maps mới nhất vào bản HTML tĩnh
+    if (payload && payload.maps && typeof payload.maps === 'object') {
+      Object.entries(payload.maps).forEach(([key, hrefVal]) => {
+        const snapLink = snapshot.querySelector(`[data-cfg-map="${key}"]`);
+        const clean = typeof hrefVal === 'string' ? hrefVal.trim() : '';
+        if (snapLink && clean) snapLink.setAttribute('href', clean);
+      });
+    }
+
     const snapshotBody = snapshot.querySelector('body');
     if (snapshotBody) snapshotBody.setAttribute('data-html-images-fixed', 'true');
 
@@ -2993,8 +3004,26 @@ const albumImages = Array.from(
     link.addEventListener('click', function(e) {
       if (!isGuestLink && editing) {
         e.preventDefault();
-        const url = prompt('Dán link Google Maps mới cho tiệc này:', this.href);
-        if (url) this.href = url;
+        e.stopPropagation();
+        const currentHref = (this.getAttribute('href') || this.href || '').trim();
+        const input = window.prompt('Dán link Google Maps mới cho tiệc này:', currentHref);
+        if (input === null) return;
+        let cleanUrl = input.trim();
+        if (!cleanUrl) {
+          showMusicToast('Chưa nhập link bản đồ. Link cũ được giữ nguyên.');
+          return;
+        }
+        if (!/^https?:\/\//i.test(cleanUrl)) {
+          cleanUrl = 'https://' + cleanUrl;
+        }
+        this.setAttribute('href', cleanUrl);
+        try {
+          const payload = collectLiveConfigPayload();
+          const rawStr = JSON.stringify(payload);
+          localStorage.setItem(CONFIG_STORAGE_KEY, rawStr);
+          lastConfigSignature = rawStr;
+        } catch (_) {}
+        showMusicToast('✓ Đã cập nhật link bản đồ. Nhấn Lưu Trực Tiếp Lên Web để lưu online.');
       }
     });
   });
